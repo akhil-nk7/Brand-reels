@@ -1,0 +1,66 @@
+import React from "react";
+import { AbsoluteFill, random } from "remotion";
+import type { ReelSceneProps } from "../engine/scene";
+import { B } from "../brandkit";
+import { makeActor } from "./actor";
+import type { ActorKey } from "./actor";
+import { Beam, CaptionScrim, Draw, Glow, Layer, Stage, Weather, makeCam, mixHex, project, ramp, useStoryTime } from "./parts";
+
+// __EP__ brand demo: a small theatre where the brand and its character are introduced. Only for approving a brand.
+// It is NOT a starting point for a real video: new-story.mjs without --demo gives an empty stage for that.
+const dark = (k: number) => mixHex(B.primary, "#07070A", k);
+const camAt = makeCam([[0, 540, 940, 0.92], [3.9, 540, 940, 1], [4, 540, 940, 0.95, true], [7.9, 540, 900, 1.04], [8, 540, 940, 0.92, true], [12, 540, 940, 1]], [[2.7, 16]]);
+const KEYS: ActorKey[] = [
+  { at: 0, x: -160, y: 1640, w: 380, move: "walk", expr: "happy", pose: "idle" },
+  { at: 1.2, x: 540, move: "stand", pose: "wave" },
+  { at: 2.7, expr: "shocked", pose: "handsUp" },
+  { at: 4, x: 260, y: 1640, w: 360, expr: "thinking", pose: "chin", look: [0.5, -0.8] },
+  { at: 5, expr: "mindblown", pose: "explain", look: [0.6, -0.7], stick: true },
+  { at: 6.6, x: 260, move: "walk", expr: "happy", pose: "idle", stick: false },
+  { at: 7.8, x: 420, move: "stand" },
+  { at: 8, x: 540, y: 1640, w: 420, move: "stand", expr: "happy", pose: "cheer" },
+  { at: 10, expr: "laughing", pose: "thumbs" },
+];
+const Host = makeActor(KEYS, (x, y, t) => project(camAt(t))(x, y));
+
+const Curtain: React.FC<{ side: 1 | -1; open: number }> = ({ side, open }) => (
+  <g transform={`translate(${540 + side * (open * 430)} 0) scale(${side} 1)`}>
+    {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M ${i * 100} -200 H ${i * 100 + 104} V ${1500 - (i % 2) * 14} Q ${i * 100 + 52} ${1540 - (i % 2) * 14} ${i * 100} ${1500 - (i % 2) * 14} Z`} fill={i % 2 ? dark(0.42) : dark(0.28)} />)}
+  </g>
+);
+
+export const __NAME__Scene: React.FC<ReelSceneProps> = ({ spec, rms, voEnd }) => {
+  const t = useStoryTime(spec), cam = camAt(t);
+  const trouble = ramp(t, 2.6, 2.8) * (1 - ramp(t, 3.9, 4)), lamp = mixHex(B.accent, "#FF3B4E", trouble);
+  const lit = ramp(t, 4.6, 4.9), drop = ramp(t, 4, 4.5);
+  return (
+    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <Stage id="demo" back={[dark(0.9), dark(0.74)]} floor={[dark(0.62), dark(0.86)]} cam={cam}>
+        <Layer cam={cam} depth={0.6}><Glow x={540} y={1050} r={760} color={lamp} power={0.28} /></Layer>
+        <Layer cam={cam}>
+          {Array.from({ length: 13 }, (_, i) => <line key={i} x1={540 + (i - 6) * 90} y1={1500} x2={540 + (i - 6) * 260} y2={2100} stroke={dark(0.9)} strokeWidth={5} />)}
+          <ellipse cx={540} cy={1640} rx={430} ry={70} fill={lamp} opacity={0.25} />
+          {spec.world === "idea" && (
+            <g transform={`translate(680 ${-300 + drop * 300})`}>
+              <line x1={0} y1={-400} x2={0} y2={700} stroke={B.textDim} strokeWidth={7} />
+              <Glow x={0} y={850} r={420} color={B.accent} power={0.7 * lit} />
+              <path d="M -46 720 H 46 V 770 Q 120 820 110 900 Q 96 990 0 990 Q -96 990 -110 900 Q -120 820 -46 770 Z" fill={mixHex("#3A3A42", "#FFF3C9", lit)} />
+              <rect x={-50} y={690} width={100} height={56} rx={12} fill={B.textDim} />
+              <Draw t={t} at={4.6} len={0.5} color={B.primary} w={9} d="M -36 780 L -22 880 L 0 840 L 22 880 L 36 780" />
+              {[-60, -20, 20, 60].map((a) => <g key={a} transform={`translate(0 870) rotate(${a + 180})`}><Draw t={t} at={4.9} len={0.3} color={B.captionAnswer} w={12} d="M 0 -170 V -230" /></g>)}
+            </g>
+          )}
+        </Layer>
+        <Layer cam={cam} depth={1.15}>
+          <Curtain side={-1} open={spec.world === "hello" ? ramp(t, 0, 1.1, 0.15, 1) : 1} />
+          <Curtain side={1} open={spec.world === "hello" ? ramp(t, 0, 1.1, 0.15, 1) : 1} />
+        </Layer>
+        <Beam x={200} y={0} to={[540, 1650]} w1={620} color={lamp} power={0.34} />
+        <Beam x={880} y={0} to={[540, 1650]} w1={620} color={lamp} power={0.34} />
+        {spec.world === "close" && <g>{[B.primary, B.captionAnswer, "#FFFFFF"].map((c, i) => <Weather key={c + i} kind="paper" t={t + random(c)} n={9} color={c} seed={`c${i}`} amount={ramp(t, 8, 8.4)} />)}</g>}
+      </Stage>
+      <CaptionScrim />
+      <Host t={t} rms={rms} voEnd={voEnd} />
+    </AbsoluteFill>
+  );
+};

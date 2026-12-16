@@ -1,0 +1,9 @@
+Put your logo here. One file is enough. PNG, SVG or WEBP.
+
+- See-through (transparent) background, not a white box.
+- A LIGHT version (white or a bright colour). The videos are dark,
+  so a black logo can't be seen.
+- Have two versions? Name them   small.png  (corner of every video)
+  and   big.png  (last screen).
+
+No light version? Ask Claude: "make a light version of my logo".

@@ -1,0 +1,10 @@
+Optional. Put a font file (.ttf, .otf, .woff or .woff2) in:
+
+  Headline   the big caption word
+  Text       the small caption words and the last screen
+
+Leave a folder empty to use the built-in fonts. The built-in ones show
+English and Malayalam. For another alphabet (Hindi, Tamil, Arabic ...)
+put a font that supports it in "Text".
+
+Use only fonts you have the right to use in videos.

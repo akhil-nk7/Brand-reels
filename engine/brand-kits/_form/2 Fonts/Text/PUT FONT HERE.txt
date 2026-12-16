@@ -1,0 +1,2 @@
+Put one font file here (.ttf, .otf, .woff or .woff2) for the small caption words and the last screen.
+Nothing here? The built-in font is used.

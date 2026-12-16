@@ -1,0 +1,56 @@
+{
+ "kit": "starter",
+ "name": "Your Brand",
+ "colors": {
+  "primary": "#7A5AF0",
+  "primaryLight": "#9277F3",
+  "accent": "#FFB84D",
+  "accentSoft": "#FFDFB1",
+  "onAccent": "#1A1208",
+  "panel": "#493690",
+  "dark": "#121018",
+  "surface": "#201E26",
+  "text": "#F6F6F4",
+  "textDim": "#7C7B80",
+  "captionAnswer": "#FFD166",
+  "captionProblem": "#FF3B3B",
+  "captionExtra": "#FFE4A6"
+ },
+ "logo": {
+  "watermark": {
+   "file": "logo-small.png",
+   "width": 270,
+   "right": 100,
+   "top": 180
+  },
+  "endCard": {
+   "file": "logo-big.png",
+   "width": 820
+  }
+ },
+ "endCard": {
+  "line1": "Your tagline,",
+  "line2": "in two parts.",
+  "smallText": "Your city or website",
+  "phone": ""
+ },
+ "fonts": {
+  "keyword": "",
+  "text": ""
+ },
+ "character": {
+  "type": "rig",
+  "name": "",
+  "colors": {
+   "outline": "#1B1B22",
+   "glow": "#FFB84D"
+  }
+ },
+ "script": {
+  "language": "",
+  "elevenLabsVoice": "",
+  "tone": "",
+  "callToAction": "",
+  "neverSay": []
+ }
+}

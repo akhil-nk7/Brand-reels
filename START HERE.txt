@@ -1,0 +1,9 @@
+BRAND REELS
+Make short videos (reels) in YOUR brand, with YOUR character, using Claude.
+
+1.  Unzip this folder first. Don't start it from inside the zip.
+2.  Double-click  INSTALL.cmd
+3.  A folder called "My Brand" opens. Add your logo, fill in BRAND FORM.txt.
+4.  Open Claude Code and type:   set up my brand
+
+Everything else is explained in GUIDE.md (right-click, Open with, Notepad).

@@ -1,0 +1,16 @@
+What goes here depends on "Character type" in BRAND FORM.txt.
+
+drawn      Optional: sketches or pictures that show what you want.
+           Claude looks at them and draws the moving character.
+
+pictures   Your character, whole body, from the front, see-through
+           background, feet touching the bottom edge, all the same size.
+             neutral.png        needed
+             neutral-talk.png   same picture with an open mouth (it talks)
+             happy.png  sad.png  shocked.png  thinking.png  angry.png
+             laughing.png  skeptical.png  dizzy.png  mindblown.png   optional
+           The character moves as one piece: its arms don't move.
+
+none       Leave this folder empty.
+
+Use only a character that belongs to you.

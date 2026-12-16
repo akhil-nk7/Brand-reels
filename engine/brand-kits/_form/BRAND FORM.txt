@@ -1,0 +1,67 @@
+# ==========================================================
+#  MY BRAND FORM
+#  Type your answers after the colon  :  then save the file.
+#  Lines that start with # are only help. Leave them.
+#  Not sure about something? Leave it empty, or ask Claude.
+# ==========================================================
+
+
+# ---------- 1. ABOUT THE BRAND  (name is required) ----------
+
+Brand name:
+
+# The last screen of every video shows a two-part tagline.
+# Example:  Slow mornings.  /  Strong coffee.
+Tagline part 1:
+Tagline part 2:
+
+# Shown under the tagline. If you give a phone number, the number is shown.
+City or website:
+Phone number:
+
+
+# ---------- 2. COLOURS  (main colour is required) ----------
+# Write colours like  #1A2B3C  (your designer or logo file has them).
+# Don't know the code? Put your logo in the folder "1 Logo" and ask Claude
+# "read my brand colours from my logo".
+
+Main colour:
+Second colour:
+
+# Optional. Leave empty and good matching ones are chosen for you.
+Background colour:
+Caption colour for answers:
+Caption colour for problems:
+
+
+# ---------- 3. CHARACTER  (who explains things in your videos) ----------
+# Write ONE of these words:
+#   drawn     Claude draws a new character for you. Best: arms, legs and face all move.
+#   pictures  You already have a character. Put its pictures in "3 Character".
+#   none      No character. Only captions, backgrounds and cards.
+
+Character type:
+Character name:
+
+# Only for "drawn": describe it. What is it, what does it wear, what is its mood?
+# Example:  A round clay teapot with a red scarf, friendly and a bit sleepy.
+Character description:
+
+
+# ---------- 4. VOICE AND WORDS ----------
+
+Caption language:
+Voice-over language:
+Voice name:
+
+# Example:  calm older sister, short sentences, a little funny
+How we sound:
+
+# What should people do at the end? Example:  Visit us this weekend.
+Call to action:
+
+# Things Claude may say about you. Only true things. Use as many lines as you like.
+True facts:
+
+# Things Claude must never say. Example:  health claims, names of competitors
+Never say:

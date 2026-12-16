@@ -1,0 +1,6 @@
+Optional. Put short sound effects here (.wav or .mp3): click, whoosh, hit ...
+Give them plain names, for example  whoosh.wav  or  coin.mp3
+Claude uses each sound only once in a video.
+
+No sounds? Videos still work, only without effects.
+Use only sounds you have the right to use.
