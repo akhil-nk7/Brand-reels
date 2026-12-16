@@ -63,3 +63,23 @@ Type in Claude Code: **make a reel about** and your topic. Then:
 - Use only logos, fonts, characters, music and sounds you are allowed to use. No sounds or music are included.
 - The videos are drawn with [Remotion](https://remotion.dev/license). It is free for individuals and small companies; larger companies need their own licence.
 - This is an independent project. It is not made by Anthropic or Remotion.
+
+-Brand Reels: how to install (Windows)
+
+1. Get Claude Code. Install the Claude desktop app from claude.ai/download and sign in. Your plan must include Claude Code.
+
+2. Download Brand Reels. Open https://github.com/akhil-nk7/Brand-reels, click the green Code button, then Download ZIP.
+
+3. Unzip it. Right-click the file → Extract All.
+
+4. Install. Open the new folder until you see INSTALL.cmd, then double-click it.
+
+If Windows shows a warning: More info → Run anyway.
+If it asks to install Node.js or FFmpeg, press Y. When that finishes, close the window and double-click INSTALL.cmd again. You may have to do this twice, once for each.
+Wait until it says Done.
+
+5. Add your brand. A folder called My Brand opens. Put your logo in 1 Logo, then fill in BRAND FORM.txt and save. You need at least your brand name, main colour, logo and character type.
+
+6. Start. Open the Claude app, go to the Code tab, choose the folder Brand Reels (in C:\Users\<your name>) and type: set up my brand
+
+7. Make a video. After you approve your brand, type: make a reel about and your topic.
