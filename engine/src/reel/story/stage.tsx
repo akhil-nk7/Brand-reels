@@ -8,14 +8,14 @@ import type { Cam } from "./base";
 // Draw the scenery as SVG inside <Layer>, in the episode's own story file.
 
 /** The whole picture. `back` = background colours from top to bottom (any number). `floor` = [top colour, bottom colour], leave out for no floor (water, sky, space, paper). */
-export const Stage: React.FC<{ id: string; back: string[]; floor?: [string, string]; floorY?: number; children?: React.ReactNode; cam: Cam }> = ({ id, back, floor, floorY = GROUND, cam, children }) => (
+export const Stage: React.FC<{ id: string; back: string[]; floor?: [string, string]; floorY?: number; bare?: boolean; children?: React.ReactNode; cam: Cam }> = ({ id, back, floor, floorY = GROUND, bare, cam, children }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
     <defs>
       <linearGradient id={`${id}-b`} x1="0" y1="0" x2="0" y2="1">{back.map((c, i) => <stop key={i} offset={back.length < 2 ? 0 : i / (back.length - 1)} stopColor={c} />)}</linearGradient>
       {floor && <linearGradient id={`${id}-f`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={floor[0]} /><stop offset="1" stopColor={floor[1]} /></linearGradient>}
     </defs>
-    <rect width={1080} height={1920} fill={`url(#${id}-b)`} />
-    {floor && <Layer cam={cam}><rect x={-6000} y={floorY} width={13000} height={1600} fill={`url(#${id}-f)`} /></Layer>}
+    {!bare && <rect width={1080} height={1920} fill={`url(#${id}-b)`} />}
+    {!bare && floor && <Layer cam={cam}><rect x={-6000} y={floorY} width={13000} height={1600} fill={`url(#${id}-f)`} /></Layer>}
     {children}
   </svg>
 );

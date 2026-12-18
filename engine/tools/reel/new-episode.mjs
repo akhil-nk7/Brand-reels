@@ -23,7 +23,7 @@ for (const d of [p.vo, p.sfx, p.clips, p.stills, p.worlds]) fs.mkdirSync(d, { re
 writeJson(p.json, {
   id: p.id,
   title,
-  look: { idea: "", place: "", objects: [], colours: [], light: "", style: "" },
+  look: { idea: "", place: "", cast: [], thread: "", objects: [], colours: [], light: "", style: "" },
   voEnd: 0,
   captionY: 230,
   vo: "",

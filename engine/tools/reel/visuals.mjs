@@ -1,4 +1,4 @@
-// Every video gets its own world, made from its own topic. This checks it.
+// Every video gets its own world, made from its own topic, and enough life in it. This checks both.
 //   node tools/reel/visuals.mjs EP09      compares the "look" in the episode JSON and the story file with all earlier videos
 //   node tools/reel/visuals.mjs list      the looks used so far: don't come near them
 // FIX = stops rendering (exit 1). LOOK = your judgement. review.mjs shows the result, render-episode.mjs refuses on FIX.
@@ -16,6 +16,14 @@ const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const near = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i])) < 42;
 const codeOf = (id) => { const f = path.join(STORY, `${id.toLowerCase()}.tsx`); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
 const drawing = (code) => new Set(code.split("\n").map((l) => l.trim()).filter((l) => l.length > 60 && /<(path|rect|circle|ellipse|line|polygon|g)\b/.test(l)));
+
+// How alive is it? Counted from the story file. Our liveliest reel has about 12 new character actions per 10 s, a flat one under 3.
+export const liveliness = (code, end) => {
+  const body = code.slice(Math.max(0, code.search(/ActorKey\[\]/)));
+  const at = [...body.matchAll(/\{\s*at:\s*([\d.]+)/g)].map((m) => +m[1]).filter((t) => t <= end).sort((a, b) => a - b);
+  const holds = [...at, end].slice(1).map((t, i) => [t - at[i], at[i]]).sort((a, b) => b[0] - a[0]);
+  return { per10: end ? (at.length / end) * 10 : 0, moves: [...new Set([...body.matchAll(/move:\s*"(\w+)"/g)].map((m) => m[1]).filter((m) => m !== "stand"))], hold: holds[0] ?? [0, 0] };
+};
 
 export const checkVisuals = (id) => {
   const all = load(), ep = all.find((e) => e.id === id.toUpperCase());
@@ -37,6 +45,15 @@ export const checkVisuals = (id) => {
     if (place.length >= 2 || (place.length === 1 && words(L.place).length <= 2)) hard.push(`The place is like ${e.id}'s ("${o.place}"): ${place.join(", ")}. Find another place for the same idea.`);
     if (things.length >= 3) hard.push(`${things.length} of the same things as ${e.id}: ${things.join(", ")}.`);
     if (colours.length && same.length / colours.length >= 0.6) hard.push(`The colours are almost ${e.id}'s (${same.join(" ")}). Take them from this place and its time of day.`);
+  }
+  if (code && ep.voEnd && !L.calm) {
+    const v = liveliness(code, ep.voEnd);
+    if ((L.cast ?? []).length < 2) fix.push('"look.cast" needs 2 or more things in this world that are alive (a face, a will, a reaction), besides the character.');
+    if (v.per10 < 7) fix.push(`Too calm: ${v.per10.toFixed(1)} new character actions per 10 s. Aim for 10, at least 7 (a key on every word that changes something).`);
+    if (v.moves.length < 3) fix.push(`The character only does: ${v.moves.join(", ") || "stand"}. Use at least 3 ways to travel (fly, slide, fall, walk, march).`);
+    if (v.hold[0] > 3.5) look.push(`He does the same thing for ${v.hold[0].toFixed(1)} s from ${v.hold[1]} s. Give him something to do.`);
+    const places = new Set(ep.scenes.map((s) => s.world)).size;
+    if (places < Math.ceil(ep.voEnd / 20)) look.push(`Only ${places} places in ${Math.round(ep.voEnd)} s.`);
   }
   if (code) {
     const mine = drawing(code);

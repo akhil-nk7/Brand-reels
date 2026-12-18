@@ -54,10 +54,13 @@ export type ReelMarker = { frame: number; color: "Blue" | "Red" | "Yellow" | "Gr
 export type ReelLook = {
   idea: string; // the script as one picture: "learning only from videos is like swimming on the sofa"
   place: string; // where it happens
+  cast?: string[]; // 2+ things in this world that are alive (face, will, reaction), besides the character
+  thread?: string; // what runs through the whole video: a chase, a cable, a growing tower
   objects: string[]; // 5+ real things from that place
   colours: string[]; // 4+ world colours (#RRGGBB) from the place and its time of day, not the brand's
   light: string;
   style: string; // how it is drawn: cut paper, ink on paper, flat shapes, neon signs ...
+  calm?: boolean; // the person asked for a quiet video: skips the liveliness check
   sameWorldAs?: string; // a series the person asked for
 };
 

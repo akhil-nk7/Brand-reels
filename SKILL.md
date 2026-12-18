@@ -20,7 +20,7 @@ No `paths.json`? Brand Reels isn't installed: ask for the unzipped download and 
 | `Videos/EPnn/` | one video. `Videos/_kit/sfx/` = sounds they may use |
 
 Read a reference only when its step comes up:
-`references/make-a-character.md` · `script-style.md` · `episode-format.md` · `cards.md` · `worlds.md` · `story-parts.md`
+`references/make-a-character.md` · `script-style.md` · `episode-format.md` · `cards.md` · `worlds.md` · `visual-prompt.md` · `story-parts.md`
 
 ## Which job?
 - "set up / update my brand", new logo, new colours → **A**
@@ -58,7 +58,8 @@ Read the active kit's `brand.json` first. Its `script` block (language, tone, ca
    Write `VO-SCRIPT.txt` (the spoken lines, one per line) before the second command. Keep title, script and sources of facts in `SCRIPT.md`.
    `timing.json` then has a start and end per line and an *estimated* time per word; `~` marks doubtful lines. If DaVinci Resolve Studio is connected,
    transcribe the recording there (`TranscribeAudio`) and use its word times: they are better.
-4. **Invent this video's world.** Every video looks like its own topic; nothing is reused from the demo or an earlier video. Follow `references/worlds.md`:
+4. **They described the visuals themselves?** Follow that text beat by beat (top of `references/worlds.md`). If they want to but don't know how, give them `references/visual-prompt.md`.
+   **Otherwise invent this video's world.** Every video looks like its own topic; nothing is reused from the demo or an earlier video. Follow `references/worlds.md`:
    find the idea, choose between three different worlds, fill `look` in the episode file (`node tools/reel/visuals.mjs list` = used up, `visuals.mjs EP01` = check).
    You decide; don't ask them to design it. Tell them the world in two sentences, then a small table: line · what we see · what the character does.
    - **Animated worlds** (free, default): `node tools/reel/new-story.mjs EP01` gives an empty stage. Draw this video's places on it (`story-parts.md`).

@@ -76,6 +76,8 @@ What happens:
 
 ## Get the best results
 
+- **Describe the pictures you imagine.** Five lines are enough: the world, who is alive in it, the first 5 seconds, the craziest moment, how it ends.
+  For more control ask Claude for the *visual prompt form*. Leave it out and Claude invents everything.
 - **Fill in "True facts" and "How we sound".** Your scripts can only be as specific as these answers.
 - **Use a light logo.** The videos are dark.
 - **Approve the character before the first video.** Changing it later means making the videos again.

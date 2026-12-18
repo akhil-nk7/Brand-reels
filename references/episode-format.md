@@ -19,7 +19,7 @@ Types: `src/reel/engine/types.ts`. Working example: the demo `ep00.json` (made b
 ```
 
 ## look: this reel's own imagery (fill it first)
-`idea`, `place`, `objects` (5+), `colours` (4+ #RRGGBB), `light`, `style`. Checked against earlier episodes by `tools/reel/visuals.mjs`; rendering refuses without it.
+`idea`, `place`, `cast` (2+ living things), `thread`, `objects` (5+), `colours` (4+ #RRGGBB), `light`, `style`. Checked against earlier episodes by `tools/reel/visuals.mjs`; rendering refuses without it.
 Optional: `sameWorldAs: "EP02"` (a series the person asked for).
 
 ## scenes (V1): 8–14 scenes per reel
